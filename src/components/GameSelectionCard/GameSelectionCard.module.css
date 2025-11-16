@@ -1,0 +1,44 @@
+.card {
+    position: relative;
+    width: 20%;
+    padding: 3rem;
+    background: var(--black);
+    border-radius: 5%;
+    cursor: pointer;
+    color: var(--white);
+}
+
+.card > div:first-child {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 25rem;
+    background: var(--deep-black);
+    border-radius: 5%;
+}
+
+.card > div:first-child img {
+    width: 55%;
+}
+
+.game_infos > div:first-child {
+    padding-top: 0.5rem;
+    text-align: center;
+}
+
+/* nb joueurs */
+.game_infos > div:first-child p {
+    transform: translateY(-55%);
+}
+
+/* text description */
+.game_infos > p { 
+    padding: 2.5rem 0;
+}
+
+.stroke_cross {
+    width: 6.5rem;
+    top: 0;
+    right: 0;
+    transform: translate(50%, -50%);
+}

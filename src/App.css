@@ -1,6 +1,56 @@
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    list-style: none;
+    text-decoration: none;
+    box-sizing: border-box;
+
+    /* ---- debug responsive ----   border: 1px solid red !important; */ 
+}
+
+*, ::before, ::after {
+  box-sizing: border-box;
+}
+
+:root {
+    --deep-black: #131313;
+    --black: #252525;
+    --white: #e2e2e2;
+}
+
+html {
+    font-size: 62.5%;
+    font-family: 'Wix Madefor Display';                                                     /*      /!\  IMPORTER LA FONT     */ 
+    background: var(--deep-black); 
+    color: var(--white);
+}
+
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+    height: 100vh;
+    max-width: 100%;
+    line-height: 1.5;
+}
+
+h2 {
+    font-size: 4.5rem;
+}
+
+h1 {
+    position: absolute;
+    font-weight: 800;
+    letter-spacing: -5%;
+    z-index: -1;
+    top: -12%;
+    left: .5rem;
+    font-size: 33rem;
+}
+
+p {
+    font-size: 1.6rem;
+}
+
+[class*="stroke"] {
+    position: absolute;
 }

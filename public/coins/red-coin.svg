@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1420 1420" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g id="Artboard1" transform="matrix(0.850757,0,0,0.938972,-389.276,-209.085)">
+        <rect x="457.564" y="222.674" width="1669.1" height="1512.29" style="fill:none;"/>
+        <g transform="matrix(7.85025,0,0,4.78909,-6790.06,-7160.25)">
+            <g>
+                <g transform="matrix(1.72755,0,0,2.33363,-3395.68,-2429.54)">
+                    <ellipse cx="2561.56" cy="1769.36" rx="59.875" ry="65.83" style="fill:rgb(231,55,28);"/>
+                </g>
+                <g transform="matrix(1.32107,0,0,1.78454,-2354.45,-1458)">
+                    <ellipse cx="2561.56" cy="1769.36" rx="59.875" ry="65.83" style="fill:rgb(191,52,31);"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

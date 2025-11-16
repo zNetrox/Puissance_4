@@ -1,0 +1,12 @@
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10%;
+    height: 100%;
+}
+
+h1 {
+    color: var(--black);
+}
+
