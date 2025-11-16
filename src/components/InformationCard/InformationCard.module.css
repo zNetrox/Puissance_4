@@ -1,6 +1,6 @@
 .card {
     position: relative;
-    width: 8%;
+    width: 15rem;
     padding: 1.5rem;
     background: var(--black);
     border-radius: 5%;
@@ -19,10 +19,10 @@
     width: 55%;
 }
 
-.infos :is(h3, p) {
+.card .infos :is(h3, p) {
     text-align: center;
 }
 
-.infos h3 {
+.card .infos h3 {
     padding: 0.5rem 0rem;
 }

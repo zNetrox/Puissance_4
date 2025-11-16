@@ -5,38 +5,47 @@ import {Link} from 'react-router-dom';
 
 
 
-function SettingsMenu() {
+function SettingsMenu(props) {
 
-    // false -> commencer une partie
-    // true -> continuer une partie
-    const [settingsState, setSettingsState] = useState(false);
+    if(props.mode !== "versus" && props.mode !== "solo") {
+        throw new Error(`Mode de jeu invalide : ${props.mode}`);
+    }
+
+    const [isGameInProgress, setIsGameInProgress] = useState(false);
 
     function handleSwitchSettingsState() {
         // animation a mettre
 
-        if (!settingsState) {
-            setSettingsState(true)
-        } else {
-            setSettingsState(false)
-        }
+        setIsGameInProgress(!isGameInProgress)
     }
 
     return (
         <main className={[
             styles.settings_page,
-            !settingsState ? styles.active : '' // si la partie a deja commencé on n'affiche pas le menu
+            !isGameInProgress ? styles.active : '' // si la partie a deja commencé on n'affiche pas le menu
         ].join(' ')}>
             <h1>SETTINGS</h1>
 
             <div className={styles.settings_form} >
-                <div>
-                    <label htmlFor="">Nom Joueur 1</label>
-                    <input type="text" />
-                </div>
-                <div>
-                    <label htmlFor="">Nom Joueur 2</label>
-                    <input type="text" />
-                </div>
+
+                {props.mode === "versus" ? (
+                    <>
+                        <div>
+                            <label htmlFor="">Nom Joueur 1 :</label>
+                            <input type="text" />
+                        </div>
+                        <div>
+                            <label htmlFor="">Nom Joueur 2 :</label>
+                            <input type="text" />
+                        </div>
+                    </>
+                ) : (
+                    <div>
+                        <label htmlFor="">Nom Joueur :</label>
+                        <input type="text" />
+                    </div>
+                )}
+
                 <div>
                     <label htmlFor="">Qui commence ?</label>
                     <input type="text" name="" id="" />
@@ -49,8 +58,8 @@ function SettingsMenu() {
                     </label>
                 </div>
 
-                {settingsState ? (
-                    // si settingsState est true
+                {isGameInProgress ? (
+                    // si isGameInProgress est true
                     <div className={styles.resume_game}>
                         <div>
                             <button>Réinitialiser les victoires</button>
@@ -59,7 +68,7 @@ function SettingsMenu() {
                         <button>Continué la partie</button>
                     </div>
                 ) : (
-                    // si settingsState est false
+                    // si isGameInProgress est false
                     <div className={styles.start_game}>
                         <button onClick={handleSwitchSettingsState} >Commencer la partie</button>
                     </div>

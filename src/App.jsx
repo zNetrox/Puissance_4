@@ -3,7 +3,8 @@ import { AnimatePresence } from 'framer-motion';
 import './App.css'
 
 import Home from './pages/Home';
-import Game from './pages/GameVersus';
+import GameVersus from './pages/GameVersus';
+import GameSolo from './pages/GameSolo';
 
 function App() {
   const location = useLocation();
@@ -27,7 +28,7 @@ function App() {
             path="/GameSolo"
             element={
             //<PageWrapper>
-              <Game />
+              <GameSolo />
             //</PageWrapper>
           } />
 
@@ -35,7 +36,7 @@ function App() {
             path="/GameVersus"
             element={
             //<PageWrapper>
-              <Game />
+              <GameVersus />
             //</PageWrapper>
           } />
 

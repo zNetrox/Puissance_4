@@ -1,0 +1,21 @@
+.grid {
+    position: relative;
+    display: flex;
+    border: 1rem solid var(--black);
+}
+
+.coin {
+    width: 85px;
+    height: 85px;
+    background: red;
+    position: absolute;
+    top: 0;
+    left: 0;
+    /* 
+        position coin 7.5 -> (taille box - diametre trou) / 2  
+        deplacement dans la grille 100px * 2 -> taille box * rangé
+    */
+    transform: translate(calc((7.5px) + 100px * 2), calc((7.5px) + 100px * 2)); 
+    border-radius: 50%;
+    z-index: -1;
+};

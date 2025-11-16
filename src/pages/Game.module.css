@@ -1,0 +1,40 @@
+.game_page {
+    height: 100%;
+}
+
+.game_interface {
+    display: grid;
+    grid-template-columns: 25% 50% 25%;
+    align-items: center;
+    height: 100%;
+}
+
+.player_wins {
+    display: flex;
+    justify-content: space-around;
+}
+
+.grid_container {
+    display: flex;
+    justify-content: center;
+}
+
+.turn_indicator {
+    display: flex;
+    justify-content: center;
+}
+
+.settings_btn {
+    position: absolute;
+    bottom: 3.5rem;
+    right: 5rem;
+}
+
+.settings_btn > img {
+    width: 5rem;
+    transition: .7s var(--bezier);
+}
+
+.settings_btn:hover > img {
+   transform: rotate(45deg);
+}

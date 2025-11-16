@@ -1,0 +1,23 @@
+.box {
+  width: 100px;
+  height: 100px;
+  /* La case est transparente l'ombre du trou la colore */
+  background-color: transparent; 
+  position: relative;
+  top: 0;
+  z-index: 3;
+  /* coupe l'ombre qui dépasse */
+  overflow: hidden; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hole {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: transparent;
+  /* l'ombre remplit le parent box et le hole reste transparent */
+  box-shadow: 0 0 0 100vmax var(--black);
+}

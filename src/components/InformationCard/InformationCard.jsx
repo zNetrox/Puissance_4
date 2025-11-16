@@ -10,10 +10,9 @@ function InformationCard(props) {
     } else if (props.colorCoin === "yellow") {
         img = "yellow-coin.svg"
     } else {
-        throw new Error(`La couleur de la pièce n'est pas bonne : ${props.colorCoin}`);
+        throw new Error(`Couleur de pièce invalide : ${props.colorCoin}`);
     }
     
-
     return (
         <div className={styles.card}>
             <div>
