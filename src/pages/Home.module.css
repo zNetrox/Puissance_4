@@ -1,4 +1,4 @@
-main {
+.home_page {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -6,7 +6,6 @@ main {
     height: 100%;
 }
 
-h1 {
+.home_page h1 {
     color: var(--black);
 }
-

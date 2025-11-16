@@ -47,10 +47,31 @@ h1 {
     font-size: 33rem;
 }
 
-p {
+p, button, label, input {
     font-size: 1.6rem;
+}
+
+a, button {
+    cursor: pointer;
+}
+
+label, input {
+    color: var(--white);
+}
+
+input {
+    background: var(--deep-black);
+    padding: 1rem 1rem;
+    outline: none;
+    border: 1px solid var(--black);
 }
 
 [class*="stroke"] {
     position: absolute;
+}
+
+.credit_footer_tag {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
 }

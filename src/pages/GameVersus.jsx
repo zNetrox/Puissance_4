@@ -1,10 +1,10 @@
 import React from 'react';
-import GameSelectionCard from '../components/GameSelectionCard/GameSelectionCard.jsx'
+import SettingsMenu from '../components/SettingsMenu/SettingsMenu.jsx'
 
 function Game() {
     return (
         <div>
-            
+            <SettingsMenu />
         </div>
     );
 }

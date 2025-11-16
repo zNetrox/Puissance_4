@@ -4,7 +4,7 @@ import styles from './Home.module.css';
 
 function Home() {
     return (
-        <main>
+        <main className={styles.home_page}>
             <h1>HOME</h1>
             <GameSelectionCard 
                 link="GameVersus"
