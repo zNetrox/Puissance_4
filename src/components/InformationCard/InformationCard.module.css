@@ -1,0 +1,28 @@
+.card {
+    position: relative;
+    width: 8%;
+    padding: 1.5rem;
+    background: var(--black);
+    border-radius: 5%;
+}
+
+.card > div:first-child {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1.2;
+    background: var(--deep-black);
+    border-radius: 5%;
+}
+
+.card img {
+    width: 55%;
+}
+
+.infos :is(h3, p) {
+    text-align: center;
+}
+
+.infos h3 {
+    padding: 0.5rem 0rem;
+}

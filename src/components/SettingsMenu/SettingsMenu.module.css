@@ -7,6 +7,7 @@
     height: 100vh;
     background: var(--black);
     transform: translateY(-100%);
+    z-index: 999;
 }
 
 .settings_page h1 {
