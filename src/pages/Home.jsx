@@ -21,7 +21,6 @@ function Home() {
                 description="Mesurez-vous à l'intelligence artificielle. Défiez l'ordinateur et testez vos stratégies !" 
                 strokeImg="color-cross.svg" 
             />
-
         </main>
     );
 }

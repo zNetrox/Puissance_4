@@ -1,6 +1,6 @@
 .card {
     position: relative;
-    width: 20%;
+    width: max(20%, 28rem); /* min = 305px / max = 20% */
     padding: 3rem;
     background: var(--black);
     border-radius: 5%;
@@ -40,4 +40,22 @@
     top: 0;
     right: 0;
     transform: translate(50%, -50%);
+}
+
+@media (max-width: 1250px) {
+    .game_infos > p { 
+        padding: 1.5rem 0;
+    }
+}
+
+@media (max-width: 1000px) {
+    .game_infos > p { 
+        padding: 1rem 0;
+    }
+}
+
+@media (max-width: 650px) {
+    .card {
+        width: max(50%, 25rem); /* min = 305px / max = 50% */
+    }
 }
