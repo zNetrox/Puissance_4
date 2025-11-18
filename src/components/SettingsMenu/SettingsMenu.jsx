@@ -31,11 +31,11 @@ function SettingsMenu(props) {
                 {props.mode === "versus" ? (
                     <>
                         <div>
-                            <label htmlFor="">Nom Joueur 1 :</label>
+                            <label htmlFor="">Nom Joueur Rouge :</label>
                             <input type="text" />
                         </div>
                         <div>
-                            <label htmlFor="">Nom Joueur 2 :</label>
+                            <label htmlFor="">Nom Joueur Jaune :</label>
                             <input type="text" />
                         </div>
                     </>

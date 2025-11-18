@@ -12,6 +12,7 @@
 
 .settings_page h1 {
     color: var(--deep-black);
+    font-size: clamp(11rem, -2.619rem + 20.9524vw, 33rem); /* 1700px a 650px */
 }
 
 .settings_page.active {
@@ -22,7 +23,7 @@
     display: flex;
     flex-direction: column;
     gap: 3rem;
-    width: 25%;
+    width: 30%;
 }
 
 .settings_form > div:nth-child(-n+4) {
@@ -111,9 +112,38 @@ input:checked + .slider:before {
     display: flex;
     justify-content: space-between;
     margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 3rem;
 }
 
 :is(.resume_game, .start_game) > button {
     width: 100%;
 }
 
+@media (max-width: 1500px) {
+  .settings_form {
+      width: 43%;
+  }
+}
+
+@media (max-width: 1000px) {
+  .settings_form {
+      width: 50%;
+  }
+}
+
+@media (max-width: 650px) {
+    .settings_form {
+        width: 80%;
+    }
+
+    .settings_page h1 {
+        display: none;
+    }
+
+    .resume_game > div {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 3rem;
+    }
+}
