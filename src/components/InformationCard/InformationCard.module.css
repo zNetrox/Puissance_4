@@ -26,3 +26,9 @@
 .card .infos h3 {
     padding: 0.5rem 0rem;
 }
+
+@media (max-width: 1250px) {
+    .card {
+        width: 14rem;
+    }
+}

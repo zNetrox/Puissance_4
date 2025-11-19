@@ -1,6 +1,7 @@
 .box {
-  width: 100px;
-  height: 100px;
+  width: 5.5vw;
+  min-width: 7.5rem;
+  aspect-ratio: 1;
   /* La case est transparente l'ombre du trou la colore */
   background-color: transparent; 
   position: relative;
@@ -14,10 +15,17 @@
 }
 
 .hole {
-  width: 85px;
-  height: 85px;
+  width: 85%;
+  aspect-ratio: 1;
   border-radius: 50%;
   background: transparent;
   /* l'ombre remplit le parent box et le hole reste transparent */
   box-shadow: 0 0 0 100vmax var(--black);
+}
+
+@media (max-width: 600px) {
+  .box {
+    width: 12vw;
+    min-width: 0;
+  }
 }
