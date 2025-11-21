@@ -20,7 +20,7 @@ function GameSolo() {
 
     return (
         <main className={styles.game_page}>
-            <SettingsMenu mode="solo" />
+            {/* <SettingsMenu mode="solo" />
 
             <div className={styles.game_interface}>
                 <div className={styles.player_wins}>
@@ -52,7 +52,7 @@ function GameSolo() {
                     <img src="/icons/settings.svg" alt="icon settings" />
                 </button>
             </div>
-           
+            */}
         </main>
     );
 }

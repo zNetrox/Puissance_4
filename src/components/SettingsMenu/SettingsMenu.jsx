@@ -5,10 +5,10 @@ import {Link} from 'react-router-dom';
 
 
 
-function SettingsMenu(props) {
+function SettingsMenu({mode}) {
 
-    if(props.mode !== "versus" && props.mode !== "solo") {
-        throw new Error(`Mode de jeu invalide : ${props.mode}`);
+    if(mode !== "versus" && mode !== "solo") {
+        throw new Error(`Mode de jeu invalide : ${mode}`);
     }
 
     const [isGameInProgress, setIsGameInProgress] = useState(false);
@@ -28,7 +28,7 @@ function SettingsMenu(props) {
 
             <div className={styles.settings_form} >
 
-                {props.mode === "versus" ? (
+                {mode === "versus" ? (
                     <>
                         <div>
                             <label htmlFor="">Nom Joueur Rouge :</label>

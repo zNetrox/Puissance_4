@@ -1,28 +1,32 @@
 import React from 'react';
 import styles from './GameGrid.module.css';
-import { div } from 'framer-motion/client';
-import CaseGrid from '../CaseGrid/CaseGrid.jsx'
+import CaseGrid from '../CaseGrid/CaseGrid.jsx';
 
-function GameGrid() {
-    let nbRows = 6
-    let nbColumns = 7
+function GameGrid({ board, onPlay }) {
+    
+    if (!board) {
+        throw new Error("Le board n'existe pas");
+    }
 
     return (
         <div className={styles.grid}>
-            <div className={styles.coin}>
+            {board.map((row, rowIndex) => (
+                <div className={styles.row} key={rowIndex}> {/* la key permet de mettre la div en etat "dynamique" */}
+                    
+                    {row.map((cell, colIndex) => (
+                        
+                        <div 
+                            key={colIndex} 
+                            onClick={() => onPlay(colIndex)}
+                        >
+                            <CaseGrid playerColor={cell} /> 
+                        </div>
 
-            </div>
-
-
-            {Array(nbColumns).fill(null).map(() => (
-                <div>
-                {Array(nbRows).fill(null).map(() => (
-                    <CaseGrid />
-                ))}
+                    ))}
                 </div>
             ))}
         </div>
-    )
+    );
 }
 
 export default GameGrid;
