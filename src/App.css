@@ -79,6 +79,9 @@ input {
     padding: 1rem 1rem;
     outline: none;
     border: 1px solid var(--black);
+    height: 5rem;
+    border-radius: 1rem;
+    font-family: 'Wix Madefor Display';
 }
 
 [class*="stroke"] {

@@ -90,7 +90,9 @@ export function checkWinner(board) {
               }
           }
       }
-  }  return null; 
+  }  
+
+  return null; 
   
 }
 
@@ -109,5 +111,5 @@ export function getAvailableRow(board, colIndex) {
 // verifie si la grille est pleine (Match nul)
 export function checkDraw(board) {
   // si la ligne du haut est remplie on retourne true
-  return board[0].every(caseValue => caseValue !== null);;
+  return board[0].every(caseValue => caseValue !== null);
 }

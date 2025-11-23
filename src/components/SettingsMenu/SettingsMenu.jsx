@@ -3,74 +3,145 @@ import { React, useState  } from 'react';
 import styles from './SettingsMenu.module.css';
 import {Link} from 'react-router-dom';
 
+function SettingsMenu({ game, players, actions, settings }) {
 
-
-function SettingsMenu({mode}) {
-
-    if(mode !== "versus" && mode !== "solo") {
-        throw new Error(`Mode de jeu invalide : ${mode}`);
+    if(settings.mode !== "versus" && settings.mode !== "solo") {
+        throw new Error(`Mode de jeu invalide : ${settings.mode}`);
     }
 
-    const [isGameInProgress, setIsGameInProgress] = useState(false);
+    // les options pour le selecteur
+    const options = [
+        { value: "red", label: "Rouge" },
+        { value: "yellow", label: "Jaune" },
+        { value: "random", label: "Aléatoire" }
+    ];
 
-    function handleSwitchSettingsState() {
-        // animation a mettre
+    const handleSwitchOption = (direction) => {
+        const currentIndex = options.findIndex(opt => opt.value === settings.startingColor);
+        
+        let newIndex;
+        if (direction === 'next') {
+            // modulo permet de revenir a 0 quand on arrive à la fin
+            newIndex = (currentIndex + 1) % options.length;
+        } else {
+            // formule pour revenir en arrière ou d'aller à la fin si on est a 0
+            newIndex = (currentIndex - 1 + options.length) % options.length;
+        }
 
-        setIsGameInProgress(!isGameInProgress)
+        settings.setStartingColor(options[newIndex].value);
+    };
+
+    // recupere le label pour l'afficher
+    let currentLabel 
+    let i = 0
+    
+    while(i < options.length && options[i].value !== settings.startingColor) {
+        i++
+    }
+
+    if (options[i].value === settings.startingColor) {
+        currentLabel = options[i].label
+    } else {
+        throw new Error(`Le premier joueur qui joue a une couleur invalide : ${settings.startingColor}`)
+    }
+
+
+    const handlerResetWinBtn = () => {
+        actions.resetWins()
+        if(game.board[game.board.length-1].every(caseValue => caseValue === null)) {
+            game.setIsGameInProgress(false)
+        }
+    }
+    
+    const handlerRestartGameBtn = () => {
+        actions.restartGame()
+        if(players.red.wins === 0 && players.yellow.wins === 0) {
+            game.setIsGameInProgress(false)
+        }
     }
 
     return (
         <main className={[
             styles.settings_page,
-            !isGameInProgress ? styles.active : '' // si la partie a deja commencé on n'affiche pas le menu
+            game.isSettingOpen ? styles.active : '',
+            !game.isGameInProgress ? styles.active : ''
         ].join(' ')}>
             <h1>SETTINGS</h1>
 
             <div className={styles.settings_form} >
 
-                {mode === "versus" ? (
+                {settings.mode === "versus" ? (
                     <>
                         <div>
                             <label htmlFor="">Nom Joueur Rouge :</label>
-                            <input type="text" />
+                            <input 
+                                type="text" 
+                                placeholder="Joueur Rouge"
+                                value={players.red.name} 
+                                onChange={(e) => players.red.setName(e.target.value)}
+                            />
                         </div>
                         <div>
                             <label htmlFor="">Nom Joueur Jaune :</label>
-                            <input type="text" />
+                            <input 
+                                type="text" 
+                                placeholder="Joueur Jaune"
+                                value={players.yellow.name} 
+                                onChange={(e) => players.yellow.setName(e.target.value)}
+                            />
                         </div>
                     </>
                 ) : (
                     <div>
                         <label htmlFor="">Nom Joueur :</label>
-                        <input type="text" />
+                        <input type="text" id="" />
                     </div>
                 )}
 
                 <div>
-                    <label htmlFor="">Qui commence ?</label>
-                    <input type="text" name="" id="" />
-                </div>
-                <div>
-                    <label htmlFor="">Alterner la personne qui commence :</label>
-                    <label className={styles.switch}>
-                        <input type="checkbox"/>
-                        <span className={[styles.slider, styles.round].join(' ')}></span>
-                    </label>
+                    <label>Premier joueur :</label>
+                    
+                    <div className={styles.selector_box}>
+                        {/* fleche Gauche */}
+                        <button 
+                            className={styles.selector_arrow} 
+                            onClick={() => handleSwitchOption('prev')}
+                        >
+                            <img src="/icons/arrow_back.svg" alt="<" />
+                        </button>
+
+                        <p className={styles.selector_text}>
+                            {currentLabel}
+                        </p>
+                        {/* fleche droite */}
+                        <button 
+                            className={styles.selector_arrow} 
+                            onClick={() => handleSwitchOption('next')}
+                        >
+                            <img src="/icons/arrow_forward.svg" alt=">" />
+                        </button>
+                    </div>
                 </div>
 
-                {isGameInProgress ? (
-                    // si isGameInProgress est true
+                {
+                // verifie si le jeu est en cours ou si il a etait reset
+                game.isGameInProgress && 
+                (!game.board[game.board.length-1].every(caseValue => caseValue === null) ||
+                (players.red.wins !== 0 || players.yellow.wins !== 0)) ? 
+                (
+                    // menu jeu en cours
                     <div className={styles.resume_game}>
                         <div>
-                            <button>Réinitialiser les victoires</button>
-                            <button>Redémarrer le jeu</button>
+                            <button onClick={() => handlerResetWinBtn()}>Réinitialiser les victoires</button>
+
+                            <button onClick={() => handlerRestartGameBtn()}>Redémarrer le jeu</button>
                         </div>
-                        <button>Continué la partie</button>
+                        <button onClick={game.onCloseSettings}>Continuer la partie</button>
                     </div>
                 ) : (
-                    // si isGameInProgress est false
+                    // menu debut du jeu
                     <div className={styles.start_game}>
-                        <button onClick={handleSwitchSettingsState} >Commencer la partie</button>
+                        <button onClick={actions.startGame}>Commencer la partie</button>
                     </div>
                 )}
 

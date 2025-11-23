@@ -45,68 +45,6 @@
     width: 100%;
 }
 
-/* switch button */
-
-.switch {
-  position: relative;
-  display: inline-block;
-  width: 60px;
-  height: 34px;
-}
-
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: var(--deep-black);
-  -webkit-transition: .4s;
-  transition: .4s;
-}
-
-.slider:before {
-  position: absolute;
-  content: "";
-  height: 26px;
-  width: 26px;
-  left: 4px;
-  bottom: 4px;
-  background-color: var(--white);
-  -webkit-transition: .4s;
-  transition: .4s;
-}
-
-input:checked + .slider {
-  background-color: var(--white);
-}
-
-input:checked + .slider:before {
-  background-color: var(--black);
-}
-
-input:checked + .slider:before {
-  -webkit-transform: translateX(26px);
-  -ms-transform: translateX(26px);
-  transform: translateX(26px);
-}
-
-/* Rounded sliders */
-.slider.round {
-  border-radius: 34px;
-}
-
-.slider.round:before {
-  border-radius: 50%;
-} 
-
 /* s'affiche que si la partie a deja commencer */
 .resume_game > div {
     display: flex;
@@ -118,6 +56,37 @@ input:checked + .slider:before {
 
 :is(.resume_game, .start_game) > button {
     width: 100%;
+}
+
+/* selecteur */
+
+.settings_form .selector_wrapper label {
+    color: var(--white);
+    font-size: 1.1rem;
+}
+
+.settings_form .selector_box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--deep-black);
+    border: 1px solid var(--black);
+    border-radius: 1rem;
+    padding: 1rem 1.5rem;
+    height: 5rem;
+    padding: 1rem 1rem;
+    outline: none;
+    border: 1px solid var(--black);
+}
+
+.settings_form .selector_text {
+    color: var(--white);
+    user-select: none;
+}
+
+.settings_form .selector_arrow {
+    background: transparent;
+    padding: 1rem;
 }
 
 @media (max-width: 1500px) {
