@@ -6,78 +6,66 @@ import EndGameInterface from '../components/EndGameInterface/EndGameInterface.js
 import styles from './Game.module.css';
 
 import { setGameState, getGameState, clearGameState } from '../utils/storage.js';
-import { createEmptyBoard, getAvailableRow, checkWinner, checkDraw } from '../utils/gameLogic.js';
+import { defaultNameRedPlayer, defaultNameYellowPlayer, redColor, yellowColor, createEmptyBoard, getAvailableRow, checkWinner, checkDraw, winCounterDisplay, getNameByColor, switchNameCurrentPlayer, switchColorCurrentPlayer, resolveStartingColor } from '../utils/gameLogic.js';
 
 // recupere les valeurs du localStorage ou les initialise
 const getBoard = () => (getGameState("versus") || {}).board || createEmptyBoard();
-const getColorCurrentPlayerTurn = () => (getGameState("versus") || {}).colorCurrentPlayerTurn || "red";
+const getColorCurrentPlayer = () => (getGameState("versus") || {}).colorCurrentPlayer || redColor;
 const getWinner = () => (getGameState("versus") || {}).winner || null;
-const getNameRedPlayer = () => (getGameState("versus") || {}).nameRedPlayer || "";
-const getNameYellowPlayer = () => (getGameState("versus") || {}).nameYellowPlayer || "";
-const getNameCurrentPlayerTurn = () => (getGameState("versus") || {}).nameCurrentPlayerTurn || "";
+const getNameRedPlayer = () => (getGameState("versus") || {}).nameRedPlayer || defaultNameRedPlayer;
+const getNameYellowPlayer = () => (getGameState("versus") || {}).nameYellowPlayer || defaultNameYellowPlayer;
 const getNbWinRedPlayer = () => Number((getGameState("versus") || {}).nbWinRedPlayer) || 0;
 const getNbWinYellowPlayer = () => Number((getGameState("versus") || {}).nbWinYellowPlayer) || 0;
 const getIsGameInProgress = () => Number((getGameState("versus") || {}).isGameInProgress) || false;
-const getStartingColor = () => Number((getGameState("versus") || {}).startingColor) || "random";
+const getStartingColor = () => Number((getGameState("versus") || {}).startingColor) || redColor;
 
 function GameVersus() {
 
     const [board, setBoard] = useState(getBoard())
-    const [colorCurrentPlayerTurn, setColorCurrentPlayerTurn] = useState(getColorCurrentPlayerTurn())
+    const [colorCurrentPlayer, setColorCurrentPlayer] = useState(getColorCurrentPlayer())
     const [winner, setWinner] = useState(getWinner());
     const [nameRedPlayer , setNameRedPlayer] = useState(getNameRedPlayer())
     const [nameYellowPlayer , setNameYellowPlayer] = useState(getNameYellowPlayer())
-    const [nameCurrentPlayerTurn , setNameCurrentPlayerTurn] = useState(getNameCurrentPlayerTurn())
     const [nbWinRedPlayer , setNbWinRedPlayer] = useState(getNbWinRedPlayer())
     const [nbWinYellowPlayer , setNbWinYellowPlayer] = useState(getNbWinYellowPlayer())
     const [startingColor , setStartingColor] = useState(getStartingColor())
     const [isGameInProgress, setIsGameInProgress] = useState(getIsGameInProgress());
     const [activeSettings , setActiveSettings] = useState(false)
 
+    // calcul le nom du joueur courant
+    const nameCurrentPlayer = colorCurrentPlayer === redColor ? nameRedPlayer : nameYellowPlayer;
+
     // sauvgarde du jeu
     // a chaque changement on met a jour le localStorage
     useEffect(() => {
         setGameState("versus", {
             board: board, 
-            colorCurrentPlayerTurn: colorCurrentPlayerTurn, 
+            colorCurrentPlayer: colorCurrentPlayer, 
             winner: winner,
             nameRedPlayer: nameRedPlayer,
             nameYellowPlayer: nameYellowPlayer,
-            nameCurrentPlayerTurn : nameCurrentPlayerTurn,
+            nameCurrentPlayer : nameCurrentPlayer,
             nbWinRedPlayer: nbWinRedPlayer,
             nbWinYellowPlayer: nbWinYellowPlayer,
             isGameInProgress: isGameInProgress,
             startingColor: startingColor
         })
-    }, [board, colorCurrentPlayerTurn, winner, nameRedPlayer, nameYellowPlayer, nameCurrentPlayerTurn, nbWinRedPlayer, nbWinYellowPlayer, isGameInProgress, startingColor]);
+    }, [board, colorCurrentPlayer, winner, nameRedPlayer, nameYellowPlayer, nameCurrentPlayer, nbWinRedPlayer, nbWinYellowPlayer, isGameInProgress, startingColor]);
 
 
     const startGame = () => {
         setIsGameInProgress(true);
         setActiveSettings(false);
 
-        let colorToStart = startingColor;
-
-        if (startingColor === "random") {
-            // Pile ou face (0 ou 1)
-            colorToStart = Math.random() < 0.5 ? "red" : "yellow";
-        }
+        let colorToStart = resolveStartingColor(startingColor);
         
-        setColorCurrentPlayerTurn(colorToStart);
-        // on met à jour le nom du joueur qui commence
-        if(colorCurrentPlayerTurn === "red") {
-            setNameCurrentPlayerTurn(nameYellowPlayer)
-        } else {
-            setNameCurrentPlayerTurn(nameRedPlayer)
-        }
+        setColorCurrentPlayer(colorToStart);
     }
-    
 
     const resetWins = () => {
         setNbWinRedPlayer(0)
         setNbWinYellowPlayer(0)
     }
-
 
     const restartGame = () => {
         setWinner(null)
@@ -85,53 +73,24 @@ function GameVersus() {
     }
 
     const switchStartingColor = () => {
-        let nextColorGame;
+        // inverse la couleur precedente ou choisit au hasard si c'est en mode random
+        let nextColorGame = resolveStartingColor(startingColor, true);
 
-        if(startingColor === "red") {
-            nextColorGame = "yellow";
-            
-        } else if (startingColor === "yellow") {
-            nextColorGame = "red";
-
-        } else if (startingColor === "random") {
-            if (Math.random() < 0.5) {
-                nextColorGame = "red"
-            } else {
-                nextColorGame = "yellow"
-            }
-
-        } else {
-            throw new Error(`"Couleur invalide: ${startingColor}`)
-        }
-
-        // on met la couleur
-        setStartingColor(nextColorGame)
-        setColorCurrentPlayerTurn(nextColorGame);
-        if(colorCurrentPlayerTurn === "red") {
-            setNameCurrentPlayerTurn(nameYellowPlayer)
-        } else {
-            setNameCurrentPlayerTurn(nameRedPlayer)
+        // defini le premier joueur de la nouvelle partie
+        setColorCurrentPlayer(nextColorGame);
+        
+        // iverse les couleur pour rouge et jaune
+        // pour garder le mode random actif on ne touche pas a startingColor
+        if (startingColor !== "random") {
+            setStartingColor(nextColorGame);
         }
     }
 
     const switchCurrentPlayer = () => {
-        if(colorCurrentPlayerTurn === "red") {
-            setColorCurrentPlayerTurn("yellow")
-            setNameCurrentPlayerTurn(nameYellowPlayer)
-        } else {
-            setColorCurrentPlayerTurn("red")
-            setNameCurrentPlayerTurn(nameRedPlayer)
-        }
-    }
-
-    const getWinnerName = () => {
-        if(winner === "red") {
-            return nameRedPlayer || "Le joueur rouge"
-        } else if(winner === "yellow") {    
-            return nameYellowPlayer || "Le joueur jaune"
-        } else {
-            throw new Error(`Le vainceur n'est pas valide : ${winner}`);
-        }
+        // switch la couleur
+        setColorCurrentPlayer(switchColorCurrentPlayer(colorCurrentPlayer))
+        // switch le nom
+        setColorCurrentPlayer(switchColorCurrentPlayer(colorCurrentPlayer))
     }
 
     // on met le handlePlay ici pour pouvoir utiliser les variables local
@@ -154,7 +113,7 @@ function GameVersus() {
         // on est obligé d'utiliser le setter
         const duplicateBoard = [...board]
 
-        duplicateBoard[rowIndex][colIndex] = colorCurrentPlayerTurn; // ajouter la couleur du joueur sur la case joué
+        duplicateBoard[rowIndex][colIndex] = colorCurrentPlayer; // ajouter la couleur du joueur sur la case joué
 
         setBoard(duplicateBoard)
 
@@ -166,10 +125,10 @@ function GameVersus() {
             switchStartingColor()
 
             // mise a jour les score
-            if(newWinner === "red") {
+            if(newWinner === redColor) {
                 let nbWin = nbWinRedPlayer
                 setNbWinRedPlayer(nbWin+1)
-            } else if (newWinner === "yellow") {
+            } else if (newWinner === yellowColor) {
                 let nbWin = nbWinYellowPlayer
                 setNbWinYellowPlayer(nbWin+1)
             } else {
@@ -185,20 +144,13 @@ function GameVersus() {
         }
     };
 
-    const winCounter = (nbWin) => {
-        if(nbWin >= 2) {
-            return `${nbWin} Victoires`
-        }
-        return `${nbWin} Victoire`
-    }
-
     return (
         <main className={styles.game_page}>
             
-            {(winner === "red" || winner === "yellow") && (
+            {(winner === redColor || winner === yellowColor) && (
                 <EndGameInterface 
                     restart={restartGame}
-                    winnerName={getWinnerName()}
+                    winnerName={getNameByColor(winner, nameRedPlayer, nameYellowPlayer)}
                     interfaceName={"win"}
                 />
             )}
@@ -227,14 +179,14 @@ function GameVersus() {
             <div className={styles.game_interface}>
                 <div className={styles.player_wins}>
                     <InformationCard 
-                        colorCoin="red"
+                        colorCoin={redColor}
                         namePlayer={nameRedPlayer}
-                        text={winCounter(nbWinRedPlayer)}
+                        text={winCounterDisplay(nbWinRedPlayer)}
                     />
                     <InformationCard 
-                        colorCoin="yellow"
+                        colorCoin={yellowColor}
                         namePlayer={nameYellowPlayer}
-                        text={winCounter(nbWinYellowPlayer)}
+                        text={winCounterDisplay(nbWinYellowPlayer)}
                     />
                 </div>
 
@@ -248,8 +200,8 @@ function GameVersus() {
 
                 <div className={styles.turn_indicator}>
                     <InformationCard 
-                        colorCoin={colorCurrentPlayerTurn}
-                        namePlayer={nameCurrentPlayerTurn}
+                        colorCoin={colorCurrentPlayer}
+                        namePlayer={nameCurrentPlayer}
                         text="C'est ton tour !"
                     />
                 </div>

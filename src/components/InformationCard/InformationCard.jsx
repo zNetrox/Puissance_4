@@ -1,13 +1,14 @@
 import React from 'react';
 import styles from './InformationCard.module.css';
+import { redColor, yellowColor } from '../../utils/gameLogic.js';
 
 function InformationCard(props) {
 
     let img
 
-    if(props.colorCoin === "red") {
+    if(props.colorCoin === redColor) {
         img = "red-coin.svg"
-    } else if (props.colorCoin === "yellow") {
+    } else if (props.colorCoin === yellowColor) {
         img = "yellow-coin.svg"
     } else {
         throw new Error(`Couleur de pièce invalide : ${props.colorCoin}`);

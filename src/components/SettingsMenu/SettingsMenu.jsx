@@ -3,6 +3,8 @@ import { React, useState  } from 'react';
 import styles from './SettingsMenu.module.css';
 import {Link} from 'react-router-dom';
 
+import {defaultNameRedPlayer, defaultNameYellowPlayer, redColor, yellowColor } from '../../utils/gameLogic.js';
+
 function SettingsMenu({ game, players, actions, settings }) {
 
     if(settings.mode !== "versus" && settings.mode !== "solo") {
@@ -34,20 +36,20 @@ function SettingsMenu({ game, players, actions, settings }) {
     // recupere le label pour l'afficher
     let currentLabel 
     let i = 0
-    
+    // boucle partielle pour trouvé l'option
     while(i < options.length && options[i].value !== settings.startingColor) {
         i++
     }
-
+    // si l'option a été trouver on l'affiche sinon on renvoie une erreur
     if (options[i].value === settings.startingColor) {
         currentLabel = options[i].label
     } else {
         throw new Error(`Le premier joueur qui joue a une couleur invalide : ${settings.startingColor}`)
     }
 
-
     const handlerResetWinBtn = () => {
         actions.resetWins()
+        // si la premiere ligne est vide on fait en sorte de recommencer le jeu
         if(game.board[game.board.length-1].every(caseValue => caseValue === null)) {
             game.setIsGameInProgress(false)
         }
@@ -55,6 +57,7 @@ function SettingsMenu({ game, players, actions, settings }) {
     
     const handlerRestartGameBtn = () => {
         actions.restartGame()
+        // si les wins sont = 0 on fait en sorte de recommencer le jeu
         if(players.red.wins === 0 && players.yellow.wins === 0) {
             game.setIsGameInProgress(false)
         }
@@ -63,8 +66,8 @@ function SettingsMenu({ game, players, actions, settings }) {
     return (
         <main className={[
             styles.settings_page,
-            game.isSettingOpen ? styles.active : '',
-            !game.isGameInProgress ? styles.active : ''
+            game.isSettingOpen ? styles.active : '', // si isSettingOpen on ajoute la classe active
+            !game.isGameInProgress ? styles.active : '' // si le jeu n'a pas commencer on ajoute la classe active
         ].join(' ')}>
             <h1>SETTINGS</h1>
 
@@ -77,7 +80,8 @@ function SettingsMenu({ game, players, actions, settings }) {
                             <input 
                                 type="text" 
                                 placeholder="Joueur Rouge"
-                                value={players.red.name} 
+                                // ne met pas la valeur si c'est le nom par defaut
+                                value={players.red.name === defaultNameRedPlayer ? "" : players.red.name}
                                 onChange={(e) => players.red.setName(e.target.value)}
                             />
                         </div>
@@ -86,7 +90,8 @@ function SettingsMenu({ game, players, actions, settings }) {
                             <input 
                                 type="text" 
                                 placeholder="Joueur Jaune"
-                                value={players.yellow.name} 
+                                // ne met pas la valeur si c'est le nom par defaut
+                                value={players.yellow.name === defaultNameYellowPlayer ? "" : players.yellow.name} 
                                 onChange={(e) => players.yellow.setName(e.target.value)}
                             />
                         </div>
