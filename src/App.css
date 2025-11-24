@@ -93,3 +93,21 @@ input {
     bottom: 1rem;
     left: 1rem;
 }
+
+.coin {
+    width: 5.5vw;
+    min-width: 7.5rem;
+    aspect-ratio: 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+@media (max-width: 600px) {
+  .coin {
+    width: 12vw;
+    min-width: 0;
+  }
+}

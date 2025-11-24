@@ -16,11 +16,13 @@
 }
 
 .red {
-  background-color: red;
+  /*background-color: red;*/
+  background-image: url(/public/coins/red-coin.svg);  
 }
 
 .yellow {
-  background-color: yellow;
+  /*background-color: yellow;*/
+  background-image: url(/public/coins/yellow-coin.svg);
 }
 
 .hole {

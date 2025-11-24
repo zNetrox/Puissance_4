@@ -7,6 +7,7 @@ import styles from './Game.module.css';
 
 import { setGameState, getGameState, clearGameState } from '../utils/storage.js';
 import { defaultNameRedPlayer, defaultNameYellowPlayer, redColor, yellowColor, createEmptyBoard, getAvailableRow, checkWinner, checkDraw, winCounterDisplay, getNameByColor, switchNameCurrentPlayer, switchColorCurrentPlayer, resolveStartingColor } from '../utils/gameLogic.js';
+import { animFallingCoin, resetColorCoin } from '../utils/animation.js';
 
 // recupere les valeurs du localStorage ou les initialise
 const getBoard = () => (getGameState("versus") || {}).board || createEmptyBoard();
@@ -35,6 +36,9 @@ function GameVersus() {
     // calcul le nom du joueur courant
     const nameCurrentPlayer = colorCurrentPlayer === redColor ? nameRedPlayer : nameYellowPlayer;
 
+    // permet de savoir si un joueur a jouer (animation)
+    const [canPlay, setCanPlay] = useState(true);
+    
     // sauvgarde du jeu
     // a chaque changement on met a jour le localStorage
     useEffect(() => {
@@ -70,6 +74,8 @@ function GameVersus() {
     const restartGame = () => {
         setWinner(null)
         setBoard(createEmptyBoard())
+        
+        setCanPlay(true);
     }
 
     const switchStartingColor = () => {
@@ -96,52 +102,65 @@ function GameVersus() {
     // on met le handlePlay ici pour pouvoir utiliser les variables local
     const handlePlay = (colIndex) => {
 
-        // si un joueur a gagné
-        if (winner) {
-            return
-        }
+        if (!canPlay) return
 
-        // recupere la collone sur laquel on joue
+        setCanPlay(false)
+
         const rowIndex = getAvailableRow(board, colIndex)
 
-        // si la colonne est pleine on fait rien
-        if (rowIndex === -1) {
-            return
-        }
+        // animation du jetons qui tombe
+        console.log(colorCurrentPlayer, rowIndex, colIndex)
+        animFallingCoin(colorCurrentPlayer, rowIndex, colIndex)
 
-        // on duplique la board pour pouvoir mettre l'ancienne a jour
-        // on est obligé d'utiliser le setter
-        const duplicateBoard = [...board]
+        // att 500ms pour pouvoir faire l'animation
+        setTimeout(() => {
+            // si un joueur a gagné
+            if (winner) return
 
-        duplicateBoard[rowIndex][colIndex] = colorCurrentPlayer; // ajouter la couleur du joueur sur la case joué
+            // recupere la collone sur laquel on joue
 
-        setBoard(duplicateBoard)
+            // si la colonne est pleine on fait rien
+            if (rowIndex === -1) return
 
-        // fin de tour
-        const newWinner = checkWinner(duplicateBoard)
-        
-        if (newWinner !== null) {
-            setWinner(newWinner)
-            switchStartingColor()
+            // on duplique la board pour pouvoir mettre l'ancienne a jour
+            // on est obligé d'utiliser le setter
+            const duplicateBoard = [...board]
 
-            // mise a jour les score
-            if(newWinner === redColor) {
-                let nbWin = nbWinRedPlayer
-                setNbWinRedPlayer(nbWin+1)
-            } else if (newWinner === yellowColor) {
-                let nbWin = nbWinYellowPlayer
-                setNbWinYellowPlayer(nbWin+1)
+            duplicateBoard[rowIndex][colIndex] = colorCurrentPlayer; // ajouter la couleur du joueur sur la case joué
+
+            setBoard(duplicateBoard)
+
+            // fin de tour
+            const newWinner = checkWinner(duplicateBoard)
+                
+            if (newWinner !== null) {
+                setWinner(newWinner)
+                switchStartingColor()
+                resetColorCoin()
+                // mise a jour les score
+                if(newWinner === redColor) {
+                    let nbWin = nbWinRedPlayer
+                    setNbWinRedPlayer(nbWin+1)
+                } else if (newWinner === yellowColor) {
+                    let nbWin = nbWinYellowPlayer
+                    setNbWinYellowPlayer(nbWin+1)
+                } else {
+                    throw new Error(`Le vainceur n'est pas d'une couleur valide ${newWinner}`);
+                }
+
+            } else if (checkDraw(duplicateBoard)) {
+                setWinner("draw")
+                switchStartingColor()
+                resetColorCoin()
+                setCanPlay(true);
             } else {
-                throw new Error(`Le vainceur n'est pas d'une couleur valide ${newWinner}`);
+                switchCurrentPlayer()
+                setCanPlay(true);
             }
-
-        } else if (checkDraw(duplicateBoard)) {
-            setWinner("draw")
-            switchStartingColor()
-
-        } else {
-            switchCurrentPlayer()
-        }
+            
+            // enleve le coin pour le responsive
+            resetColorCoin()
+        }, 400)
     };
 
     return (

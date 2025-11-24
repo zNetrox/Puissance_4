@@ -10,6 +10,11 @@ function GameGrid({ board, onPlay }) {
 
     return (
         <div className={styles.grid}>
+            
+            {/* on utilise une seule piece pour toutes les animation 
+            etape : aniamtion de la piece avec une piece de substitution -> ajout de la couleur dans la case -> enlever la piece d'animation*/}
+            <div className="coin"></div>
+
             {board.map((row, rowIndex) => (
                 <div className={styles.row} key={rowIndex}> {/* la key permet de mettre la div en etat "dynamique" */}
                     
