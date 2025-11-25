@@ -8,6 +8,7 @@
     background: var(--black);
     transform: translateY(-100%);
     z-index: 999;
+    transition: 1s var(--bezier);
 }
 
 .settings_page h1 {

@@ -4,6 +4,7 @@ import InformationCard from '../components/InformationCard/InformationCard.jsx'
 import GameGrid from '../components/GameGrid/GameGrid.jsx'
 import EndGameInterface from '../components/EndGameInterface/EndGameInterface.jsx'
 import styles from './Game.module.css';
+import Transition from '../components/transition/transition.jsx'
 
 import { setGameState, getGameState, clearGameState } from '../utils/storage.js';
 import { defaultNameRedPlayer, defaultNameYellowPlayer, redColor, yellowColor, createEmptyBoard, getAvailableRow, checkWinner, checkDraw, winCounterDisplay, getNameByColor, switchNameCurrentPlayer, switchColorCurrentPlayer, resolveStartingColor } from '../utils/gameLogic.js';
@@ -232,6 +233,10 @@ function GameVersus() {
                     <img src="/icons/settings.svg" alt="icon settings" />
                 </button>
             </div>
+
+            <img className={styles.color_stroke_1}  src="/assets/color-stroke-3.svg" alt="" />
+            <img className={styles.color_stroke_2}  src="/assets/color-stroke-4.svg" alt="" />.
+            <Transition />
         </main>
     );
 }

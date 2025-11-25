@@ -1,0 +1,18 @@
+:is(.transition_right, .transition_left) {
+    position: fixed;
+    top: 0;
+    
+    height: 100vh;
+    background: var(--deep-black);
+    z-index: 999; 
+}
+
+.transition_left {
+    width: 70vw;
+    left: 0;
+}
+
+.transition_right {
+    width: 30vw;
+    right: 0;
+}

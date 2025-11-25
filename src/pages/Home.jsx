@@ -1,5 +1,6 @@
 import React from 'react';
 import GameSelectionCard from '../components/GameSelectionCard/GameSelectionCard.jsx'
+import Transition from '../components/transition/transition.jsx'
 import styles from './Home.module.css';
 
 function Home() {
@@ -21,6 +22,10 @@ function Home() {
                 description="Mesurez-vous à l'intelligence artificielle. Défiez l'ordinateur et testez vos stratégies !" 
                 strokeImg="color-cross.svg" 
             />
+
+            <img className={styles.color_stroke_1}  src="/assets/color-stroke-1.svg" alt="" />
+            <img className={styles.color_stroke_2}  src="/assets/color-stroke-2.svg" alt="" />
+            <Transition />
         </main>
     );
 }

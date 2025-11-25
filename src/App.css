@@ -86,6 +86,8 @@ input {
 
 [class*="stroke"] {
     position: absolute;
+    z-index: -1;
+    pointer-events: none;
 }
 
 .credit_footer_tag {
