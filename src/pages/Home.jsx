@@ -16,11 +16,11 @@ function Home() {
                 description="Affrontez un ami sur le même écran. Le premier qui aligne 4 jetons gagne la partie !"
             />
             <GameSelectionCard
-                link="GameSolo"
+                link="/" // GameSolo
                 nameImg="red-coin.svg" 
                 title="Solo" 
                 nbPlayer="1 Joueur"
-                description="Mesurez-vous à l'intelligence artificielle. Défiez l'ordinateur et testez vos stratégies !" 
+                description="Mesurez-vous à l'intelligence artificielle. Défiez l'ordinateur et testez vos stratégies ! (En cours de production !)" 
                 strokeImg="color-cross.svg" 
             />
 
