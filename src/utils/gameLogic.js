@@ -146,24 +146,10 @@ export function winCounterDisplay(nbWin) {
  * @returns 
  */
 export function getNameByColor(playerColor, nameRedPlayer = "Joueur Rouge", nameYellowPlayer = "Joueur Jaune" ) {
-  if(playerColor === "red") return nameRedPlayer
-  else if(playerColor === "yellow") return nameYellowPlayer
+  if(playerColor === redColor) return nameRedPlayer
+  else if(playerColor === yellowColor) return nameYellowPlayer
     
   throw new Error(`La couleur du vainceur n'est pas valide : ${playerColor}`);  
-}
-
-/**
- * renvoie le nom du second joueur
- * @param {*} colorCurrentPlayer 
- * @param {*} nameRedPlayer 
- * @param {*} nameYellowPlayer 
- * @returns 
- */
-export function switchNameCurrentPlayer(colorCurrentPlayer, nameRedPlayer = "Joueur Rouge", nameYellowPlayer = "Joueur Jaune") {
-  if(colorCurrentPlayer === "red") return nameYellowPlayer
-  else if(colorCurrentPlayer === "yellow") return nameRedPlayer
-
-  throw new Error(`La couleur du vainceur n'est pas valide : ${colorCurrentPlayer}`);  
 }
 
 /**
@@ -174,8 +160,8 @@ export function switchNameCurrentPlayer(colorCurrentPlayer, nameRedPlayer = "Jou
  * @returns 
  */
 export function switchColorCurrentPlayer(colorCurrentPlayer) {
-  if(colorCurrentPlayer === "red") return "yellow"
-  else if(colorCurrentPlayer === "yellow") return "red"
+  if(colorCurrentPlayer === redColor) return yellowColor
+  else if(colorCurrentPlayer === yellowColor) return redColor
 
   throw new Error(`La couleur du vainceur n'est pas valide : ${colorCurrentPlayer}`);  
 }

@@ -6,8 +6,8 @@ import EndGameInterface from '../components/EndGameInterface/EndGameInterface.js
 import styles from './Game.module.css';
 import Transition from '../components/transition/transition.jsx'
 
-import { setGameState, getGameState, clearGameState } from '../utils/storage.js';
-import { defaultNameRedPlayer, defaultNameYellowPlayer, redColor, yellowColor, createEmptyBoard, getAvailableRow, checkWinner, checkDraw, winCounterDisplay, getNameByColor, switchNameCurrentPlayer, switchColorCurrentPlayer, resolveStartingColor } from '../utils/gameLogic.js';
+import { setGameState, getGameState } from '../utils/storage.js';
+import { defaultNameRedPlayer, defaultNameYellowPlayer, redColor, yellowColor, createEmptyBoard, getAvailableRow, checkWinner, checkDraw, winCounterDisplay, getNameByColor, switchColorCurrentPlayer, resolveStartingColor } from '../utils/gameLogic.js';
 import { animFallingCoin, resetColorCoin } from '../utils/animation.js';
 
 // recupere les valeurs du localStorage ou les initialise
@@ -32,6 +32,7 @@ function GameVersus() {
     const [nbWinYellowPlayer , setNbWinYellowPlayer] = useState(getNbWinYellowPlayer())
     const [startingColor , setStartingColor] = useState(getStartingColor())
     const [isGameInProgress, setIsGameInProgress] = useState(getIsGameInProgress());
+
     const [activeSettings , setActiveSettings] = useState(false)
 
     // calcul le nom du joueur courant
@@ -49,13 +50,12 @@ function GameVersus() {
             winner: winner,
             nameRedPlayer: nameRedPlayer,
             nameYellowPlayer: nameYellowPlayer,
-            nameCurrentPlayer : nameCurrentPlayer,
             nbWinRedPlayer: nbWinRedPlayer,
             nbWinYellowPlayer: nbWinYellowPlayer,
             isGameInProgress: isGameInProgress,
             startingColor: startingColor
         })
-    }, [board, colorCurrentPlayer, winner, nameRedPlayer, nameYellowPlayer, nameCurrentPlayer, nbWinRedPlayer, nbWinYellowPlayer, isGameInProgress, startingColor]);
+    }, [board, colorCurrentPlayer, winner, nameRedPlayer, nameYellowPlayer, nbWinRedPlayer, nbWinYellowPlayer, isGameInProgress, startingColor]);
 
 
     const startGame = () => {
@@ -107,21 +107,22 @@ function GameVersus() {
 
         setCanPlay(false)
 
+        // recupere la collone sur laquel on joue
         const rowIndex = getAvailableRow(board, colIndex)
 
+        // si la colonne est pleine on fait rien
+        if (rowIndex === -1) {
+            setCanPlay(true);
+            return
+        }
+
         // animation du jetons qui tombe
-        console.log(colorCurrentPlayer, rowIndex, colIndex)
         animFallingCoin(colorCurrentPlayer, rowIndex, colIndex)
 
         // att 500ms pour pouvoir faire l'animation
         setTimeout(() => {
             // si un joueur a gagné
             if (winner) return
-
-            // recupere la collone sur laquel on joue
-
-            // si la colonne est pleine on fait rien
-            if (rowIndex === -1) return
 
             // on duplique la board pour pouvoir mettre l'ancienne a jour
             // on est obligé d'utiliser le setter

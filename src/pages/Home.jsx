@@ -2,6 +2,7 @@ import React from 'react';
 import GameSelectionCard from '../components/GameSelectionCard/GameSelectionCard.jsx'
 import Transition from '../components/transition/transition.jsx'
 import styles from './Home.module.css';
+import { clearGameState } from '../utils/storage.js';
 
 function Home() {
     return (
@@ -22,6 +23,13 @@ function Home() {
                 description="Mesurez-vous à l'intelligence artificielle. Défiez l'ordinateur et testez vos stratégies !" 
                 strokeImg="color-cross.svg" 
             />
+
+            <div className={styles.reset_btn_container}>
+                <button onClick={() => {
+                    clearGameState("versus")
+                    clearGameState("solo")
+                }}>Réinitialiser les données</button>
+            </div>
 
             <img className={styles.color_stroke_1}  src="/assets/color-stroke-1.svg" alt="" />
             <img className={styles.color_stroke_2}  src="/assets/color-stroke-2.svg" alt="" />

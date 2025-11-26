@@ -14,6 +14,19 @@
     font-size: 1em;
 } 
 
+.reset_btn_container {
+    display: flex;
+    position: absolute;
+    bottom: 4%;
+    right: 2%;
+}
+
+.reset_btn_container > button {
+    padding: 1rem 2.5rem;
+    background: var(--white);
+    color: var(--black);
+}
+
 .color_stroke_1,
 .color_stroke_2 {
     width: 57%;
@@ -48,5 +61,13 @@
 
     .home_page h1, .color_stroke_1 {
         display: none;
+    }
+
+    .reset_btn_container {
+        position: relative;
+        justify-content: center;
+        width: 100%;
+        bottom: 0;
+        right: 0;
     }
 }
