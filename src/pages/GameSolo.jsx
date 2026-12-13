@@ -1,4 +1,4 @@
-import { React, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import SettingsMenu from '../components/SettingsMenu/SettingsMenu.jsx'
 import InformationCard from '../components/InformationCard/InformationCard.jsx'
 import GameGrid from '../components/GameGrid/GameGrid.jsx'
@@ -8,62 +8,57 @@ import Transition from '../components/transition/transition.jsx'
 import { setGameState, getGameState } from '../utils/storage.js';
 import { redColor, yellowColor, createEmptyBoard, getAvailableRow, checkWinner, checkDraw, winCounterDisplay, getNameByColor, switchColorCurrentPlayer, resolveStartingColor } from '../utils/gameLogic.js';
 import { animFallingCoin, resetColorCoin } from '../utils/animation.js';
+import { useComputerPlayer } from '../hooks/useComputerPlayer.js';
 
-// recupere les valeurs du localStorage ou les initialise
-const getBoard = () => (getGameState("solo") || {}).board || createEmptyBoard();
-const getColorCurrentPlayer = () => (getGameState("solo") || {}).colorCurrentPlayer || redColor;
-const getWinner = () => (getGameState("solo") || {}).winner || null;
-const getNamePlayer = () => (getGameState("solo") || {}).nameRedPlayer || "Toi";
-const getNbWinPlayer = () => Number((getGameState("solo") || {}).nbWinYellowPlayer) || 0;
-const getNbWinComputer = () => Number((getGameState("solo") || {}).nbWinRedPlayer) || 0;
-const getIsGameInProgress = () => Number((getGameState("solo") || {}).isGameInProgress) || false;
-const getStartingColor = () => Number((getGameState("solo") || {}).startingColor) || redColor;
-
+// le joueur est rouge, l'ordinateur est jaune
+const playerColor = redColor;
+const computerColor = yellowColor;
 const nameComputer = "Ordinateur";
+
+// "easy" | "medium" | "hard"
+const AI_DIFFICULTY = "medium";
+
+// recupere la sauvegarde du localStorage (ou un objet vide)
+const loadSaved = () => getGameState("solo") || {};
 
 function GameSolo() {
 
-    const [board, setBoard] = useState(getBoard())
-    const [colorCurrentPlayer, setColorCurrentPlayer] = useState(getColorCurrentPlayer())
-    const [winner, setWinner] = useState(getWinner());
-    const [namePlayer , setNamePlayer] = useState(getNamePlayer())
-    const [nbWinPlayer , setNbWinPlayer] = useState(getNbWinPlayer())
-    const [nbWinComputer , setNbWinComputer] = useState(getNbWinComputer())
-    const [startingColor , setStartingColor] = useState(getStartingColor())
-    const [isGameInProgress, setIsGameInProgress] = useState(getIsGameInProgress());
-    const [activeSettings , setActiveSettings] = useState(false)
+    const [board, setBoard] = useState(() => loadSaved().board || createEmptyBoard())
+    const [colorCurrentPlayer, setColorCurrentPlayer] = useState(() => loadSaved().colorCurrentPlayer || playerColor)
+    const [winner, setWinner] = useState(() => loadSaved().winner || null)
+    const [namePlayer, setNamePlayer] = useState(() => loadSaved().namePlayer || "Toi")
+    const [nbWinPlayer, setNbWinPlayer] = useState(() => Number(loadSaved().nbWinPlayer) || 0)
+    const [nbWinComputer, setNbWinComputer] = useState(() => Number(loadSaved().nbWinComputer) || 0)
+    const [startingColor, setStartingColor] = useState(() => loadSaved().startingColor || playerColor)
+    const [isGameInProgress, setIsGameInProgress] = useState(() => loadSaved().isGameInProgress || false)
+    const [activeSettings, setActiveSettings] = useState(false)
 
-
-    // calcul le nom du joueur courant
-    const nameCurrentPlayer = colorCurrentPlayer === redColor ? nameComputer : namePlayer;
-    // permet de savoir si un joueur a jouer (animation)
+    // permet de bloquer les clics pendant l'animation
     const [canPlay, setCanPlay] = useState(true);
-   
 
-    // sauvgarde du jeu
-    // a chaque changement on met a jour le localStorage
+    const isComputerTurn = colorCurrentPlayer === computerColor;
+    const nameCurrentPlayer = isComputerTurn ? nameComputer : namePlayer;
+
+
+    // sauvegarde du jeu : a chaque changement on met a jour le localStorage
     useEffect(() => {
-        setGameState("versus", {
-            board: board,
-            colorCurrentPlayer: colorCurrentPlayer,
-            winner: winner,
-            namePlayer: namePlayer,
-            nbWinPlayer: nbWinPlayer,
-            nbWinComputer: nbWinComputer,
-            isGameInProgress: isGameInProgress,
-            startingColor: startingColor
+        setGameState("solo", {
+            board,
+            colorCurrentPlayer,
+            winner,
+            namePlayer,
+            nbWinPlayer,
+            nbWinComputer,
+            isGameInProgress,
+            startingColor
         })
     }, [board, colorCurrentPlayer, winner, namePlayer, nbWinPlayer, nbWinComputer, isGameInProgress, startingColor]);
-
 
 
     const startGame = () => {
         setIsGameInProgress(true);
         setActiveSettings(false);
-
-        let colorToStart = resolveStartingColor(startingColor);
-
-        setColorCurrentPlayer(colorToStart);
+        setColorCurrentPlayer(resolveStartingColor(startingColor));
     }
 
     const resetWins = () => {
@@ -74,18 +69,16 @@ function GameSolo() {
     const restartGame = () => {
         setWinner(null)
         setBoard(createEmptyBoard())
-
         setCanPlay(true);
-     }
+    }
 
     const switchStartingColor = () => {
         // inverse la couleur precedente ou choisit au hasard si c'est en mode random
-        let nextColorGame = resolveStartingColor(startingColor, true);
+        const nextColorGame = resolveStartingColor(startingColor, true);
 
         // defini le premier joueur de la nouvelle partie
         setColorCurrentPlayer(nextColorGame);
 
-        // iverse les couleur pour rouge et jaune
         // pour garder le mode random actif on ne touche pas a startingColor
         if (startingColor !== "random") {
             setStartingColor(nextColorGame);
@@ -93,76 +86,66 @@ function GameSolo() {
     }
 
 
-    const switchCurrentPlayer = () => {
-        // switch la couleur
-        setColorCurrentPlayer(switchColorCurrentPlayer(colorCurrentPlayer))
-        // switch le nom
-        setColorCurrentPlayer(switchColorCurrentPlayer(colorCurrentPlayer))
-    }
-
-
-    // on met le handlePlay ici pour pouvoir utiliser les variables local
-    const handlePlay = (colIndex) => {
-        if (!canPlay) return
-        setCanPlay(false)
-
-        // recupere la collone sur laquel on joue
+    // joue un coup (utilisé par le joueur ET par l'ordinateur)
+    const playMove = (colIndex, color) => {
         const rowIndex = getAvailableRow(board, colIndex)
 
         // si la colonne est pleine on fait rien
-        if (rowIndex === -1) {
-            setCanPlay(true);
-            return
-        }
+        if (rowIndex === -1) return
 
+        setCanPlay(false)
 
-        // animation du jetons qui tombe
-        animFallingCoin(colorCurrentPlayer, rowIndex, colIndex)
+        // animation du jeton qui tombe
+        animFallingCoin(color, rowIndex, colIndex)
 
-        // att 500ms pour pouvoir faire l'animation
+        // on attend la fin de l'animation
         setTimeout(() => {
-            // si un joueur a gagné
-            if (winner) return
+            // on copie aussi chaque ligne pour ne jamais modifier le state directement
+            const newBoard = board.map(row => [...row])
+            newBoard[rowIndex][colIndex] = color
+            setBoard(newBoard)
 
-            // on duplique la board pour pouvoir mettre l'ancienne a jour
-            // on est obligé d'utiliser le setter
-            const duplicateBoard = [...board]
+            const newWinner = checkWinner(newBoard)
 
-            duplicateBoard[rowIndex][colIndex] = colorCurrentPlayer; // ajouter la couleur du joueur sur la case joué
-            setBoard(duplicateBoard)
-
-            // fin de tour
-            const newWinner = checkWinner(duplicateBoard)
             if (newWinner !== null) {
                 setWinner(newWinner)
                 switchStartingColor()
-                resetColorCoin()
 
-                // mise a jour les score
-                if(newWinner === redColor) {
-                    let nbWin = nbWinPlayer
-                    setNbWinPlayer(nbWin+1)
-                } else if (newWinner === yellowColor) {
-                    let nbWin = nbWinComputer
-                    setNbWinComputer(nbWin+1)
+                if (newWinner === playerColor) {
+                    setNbWinPlayer(nb => nb + 1)
                 } else {
-                    throw new Error(`Le vainceur n'est pas d'une couleur valide ${newWinner}`);
+                    setNbWinComputer(nb => nb + 1)
                 }
 
-            } else if (checkDraw(duplicateBoard)) {
+            } else if (checkDraw(newBoard)) {
                 setWinner("draw")
                 switchStartingColor()
-                resetColorCoin()
-                setCanPlay(true);
+
             } else {
-                switchCurrentPlayer()
-                setCanPlay(true);
+                setColorCurrentPlayer(switchColorCurrentPlayer(color))
+                setCanPlay(true)
             }
 
-            // enleve le coin pour le responsive
+            // enleve le coin d'animation
             resetColorCoin()
         }, 400)
-    };
+    }
+
+    // clic du joueur
+    const handlePlay = (colIndex) => {
+        if (!canPlay || winner || isComputerTurn) return
+        playMove(colIndex, playerColor)
+    }
+
+    // tour de l'ordinateur
+    useComputerPlayer({
+        enabled: canPlay && !winner && isComputerTurn,
+        board,
+        computerColor,
+        playerColor,
+        difficulty: AI_DIFFICULTY,
+        onPlay: (colIndex) => playMove(colIndex, computerColor),
+    })
 
 
     return (
@@ -185,7 +168,7 @@ function GameSolo() {
 
             <SettingsMenu
                 game={{ board: board, isGameInProgress: isGameInProgress, setIsGameInProgress: setIsGameInProgress, isSettingOpen: activeSettings, onCloseSettings: () => setActiveSettings(false) }}
-                   
+
                 players={{
                     red: { name: namePlayer, setName: setNamePlayer, wins: nbWinPlayer },
                     yellow: { name: nameComputer, wins: nbWinComputer }
@@ -198,20 +181,19 @@ function GameSolo() {
             <div className={styles.game_interface}>
                 <div className={styles.player_wins}>
                     <InformationCard
-                        colorCoin={redColor}
+                        colorCoin={playerColor}
                         namePlayer={namePlayer}
                         text={winCounterDisplay(nbWinPlayer)}
                     />
 
                     <InformationCard
-                        colorCoin={yellowColor}
+                        colorCoin={computerColor}
                         namePlayer={nameComputer}
                         text={winCounterDisplay(nbWinComputer)}
                     />
                 </div>
 
                 <div className={styles.grid_container}>
-                    {/* on met la fonction pour la recuperer dans GameGrid */}
                     <GameGrid
                         board={board}
                         onPlay={handlePlay}
@@ -222,7 +204,7 @@ function GameSolo() {
                     <InformationCard
                         colorCoin={colorCurrentPlayer}
                         namePlayer={nameCurrentPlayer}
-                        text="C'est ton tour !"
+                        text={isComputerTurn ? "Je réfléchis..." : "C'est ton tour !"}
                     />
                 </div>
 
@@ -234,8 +216,8 @@ function GameSolo() {
                 </button>
             </div>
 
-            <img className={styles.color_stroke_1}  src="/assets/color-stroke-3.svg" alt="" />
-            <img className={styles.color_stroke_2}  src="/assets/color-stroke-4.svg" alt="" />.
+            <img className={styles.color_stroke_1} src="/assets/color-stroke-3.svg" alt="" />
+            <img className={styles.color_stroke_2} src="/assets/color-stroke-4.svg" alt="" />
             <Transition />
         </main>
     );
